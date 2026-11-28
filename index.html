@@ -832,6 +832,27 @@ async function obtenerTokenTurnstile(){
     return await precalentarTokenTurnstile() || await generarTokenTurnstile();
 }
 
+
+/* Adelanta Turnstile al entrar en la página; si falla, la reproducción lo vuelve a solicitar. */
+function iniciarPrecalentamientoTurnstile(){
+    const calentar=()=>{
+        if(!document.hidden&&!tokenTurnstileCache&&!tokenTurnstilePromise){
+            precalentarTokenTurnstile();
+        }
+    };
+    if(document.readyState==='loading'){
+        document.addEventListener('DOMContentLoaded',()=>setTimeout(calentar,700),{once:true});
+    }else{
+        setTimeout(calentar,700);
+    }
+    document.addEventListener('visibilitychange',()=>{
+        if(!document.hidden&&!tokenTurnstileCache&&!tokenTurnstilePromise){
+            setTimeout(calentar,250);
+        }
+    });
+}
+iniciarPrecalentamientoTurnstile();
+
 // Turnstile se solicita únicamente al reproducir o al iniciar una acción explícita.
 
 
@@ -1804,6 +1825,8 @@ function prepararTarjetaCatalogo(event,inmediata=false){
         String(entry.id||entry.tmdb_id||'')===String(card.dataset.id||''));
     if(item)programarPrecarga('movie',item,inmediata);
 }
+movieRow.addEventListener('pointerover',event=>prepararTarjetaCatalogo(event,false));
+movieRow.addEventListener('focusin',event=>prepararTarjetaCatalogo(event,false));
 movieRow.addEventListener('pointerdown',event=>prepararTarjetaCatalogo(event,true));
 
 movieRow.addEventListener('click',event=>{
