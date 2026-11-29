@@ -85,6 +85,7 @@ def pertenece_catalogo(ficha, tipo):
 
 ALIAS_TITULOS = {
     "84114.V1N1": "Vinicius",
+    "Harry Potter y la camara secreta": "Harry Potter y la cámara secreta",
 }
 
 
@@ -986,17 +987,26 @@ def datos_pelicula(archivo, magnet_id, nombre_magnet="", added_at=""):
         )
         return None
 
+    # Si el titulo se ha reconocido mediante un alias explicito,
+    # no usar un ano extraido de etiquetas tecnicas del archivo
+    # (por ejemplo, "2020" dentro de una etiqueta de calidad/uploader).
+    es_alias_conocido = any(
+        candidato in ALIAS_TITULOS.values()
+        for candidato in candidatos
+    )
+    anio_busqueda = None if es_alias_conocido else anio
+
     print(
         "Titulos candidatos:",
         candidatos,
         "| ano:",
-        anio or "no indicado"
+        anio_busqueda or "no indicado"
     )
 
     resultado = buscar_tmdb_candidatos(
         candidatos,
         "movie",
-        anio
+        anio_busqueda
     )
 
     if not resultado:
