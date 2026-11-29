@@ -131,15 +131,48 @@ def alldebrid(endpoint, datos=None):
         timeout=60
     )
 
-    respuesta.raise_for_status()
-    resultado = respuesta.json()
+    # Leer primero el cuerpo: AllDebrid devuelve el motivo concreto
+    # de algunos 403 en JSON (AUTH_BLOCKED, AUTH_BAD_APIKEY, etc.).
+    try:
+        resultado = respuesta.json()
+    except ValueError:
+        resultado = None
+
+    if not respuesta.ok:
+        error = resultado.get("error", {}) if isinstance(resultado, dict) else {}
+        codigo = error.get("code", "") if isinstance(error, dict) else ""
+        mensaje = error.get("message", "") if isinstance(error, dict) else ""
+
+        # Nunca escribir tokens de verificación en los logs de Actions.
+        if codigo == "AUTH_BLOCKED":
+            raise Exception(
+                "AllDebrid ha bloqueado esta conexión por seguridad (AUTH_BLOCKED). "
+                "Revisa el correo de tu cuenta AllDebrid y autoriza la nueva conexión "
+                "si has recibido un mensaje de verificación. Después vuelve a ejecutar "
+                "la actualización."
+            )
+
+        if codigo == "AUTH_BAD_APIKEY":
+            raise Exception(
+                "AllDebrid rechaza la clave API (AUTH_BAD_APIKEY). "
+                "Comprueba el secreto ALLDEBRID_API_KEY en GitHub Actions y "
+                "actualízalo si has regenerado la clave."
+            )
+
+        detalle = f" {codigo}: {mensaje}" if codigo or mensaje else ""
+        raise Exception(
+            f"Error HTTP {respuesta.status} de AllDebrid en {endpoint}.{detalle} "
+            f"Respuesta: {str(respuesta.text)[:500]}"
+        )
 
     if not isinstance(resultado, dict):
         raise Exception("Respuesta inesperada de AllDebrid")
 
     if resultado.get("status") != "success":
         error = resultado.get("error", {})
-        raise Exception(f"Error AllDebrid: {error or resultado}")
+        codigo = error.get("code", "") if isinstance(error, dict) else ""
+        mensaje = error.get("message", "") if isinstance(error, dict) else ""
+        raise Exception(f"Error AllDebrid: {codigo} {mensaje}".strip())
 
     return resultado.get("data", {})
 
