@@ -940,7 +940,7 @@ async function reproducirConWorker(tipo,registro){
     try{
         const url=await obtenerEnlaceDirecto(tipo,registro);
         if(window.__sharkRecordWorker)window.__sharkRecordWorker(tipo,registro,url);
-        abrirVLC(url);
+        abrirReproductorExterno(url);
     }catch(error){
         console.error('Error de reproducción:',error);
         alert(error.message||'No se pudo iniciar la reproducción.');
@@ -1271,9 +1271,8 @@ function streamOf(item){
 }
 
 
-/* ABRIR EN EL REPRODUCTOR NATIVO SHARKTV.
-   La APK solo admite HTTPS: normalizar enlaces HTTP del resolvedor antes de enviarlos. */
-function abrirVLC(url){
+/* Entregar el enlace de reproducción a SHARKTV; la APK decide qué aplicación abrir. */
+function abrirReproductorExterno(url){
  if(!url){alert('No hay enlace directo disponible.');return}
  try{
   const u=new URL(String(url).trim());
@@ -1284,13 +1283,11 @@ function abrirVLC(url){
    const logo=area?area.querySelector('img'):null;
    const heading=area?area.querySelector('h1'):null;
    const title=(logo&&logo.alt)||(heading&&heading.textContent)||(area&&(area.innerText||area.textContent))||document.title||'SHARKTV';
-   window.SharkAndroid.play(u.href,String(title).trim(),logo?logo.src:'');
+   window.SharkAndroid.play(u.href);
    return;
   }
   if(/Android/i.test(navigator.userAgent)){
-   const fallback=encodeURIComponent(u.href);
-   const intent='intent://'+u.host+u.pathname+u.search+'#Intent;scheme=https;package=org.videolan.vlc;type=video/*;S.browser_fallback_url='+fallback+';end';
-   window.location.href=intent;
+   window.open(u.href,'_blank','noopener');
   }else{
    window.open(u.href,'_blank','noopener');
   }
