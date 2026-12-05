@@ -992,10 +992,8 @@ function normalizarTexto(texto){
 
 async function readJson(file){
 
-    const response = await fetch(
-        './' + file + '?t=' + Date.now(),
-        {cache:'no-store'}
-    );
+    // Reutilizar la caché HTTP: evita descargar de nuevo el catálogo cada vez que se entra.
+    const response = await fetch('./' + file, {cache:'default'});
 
     if(!response.ok){
         throw new Error(file + ' HTTP ' + response.status);
