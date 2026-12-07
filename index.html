@@ -138,7 +138,7 @@ body{-webkit-tap-highlight-color:transparent}
     background:transparent;
     outline:none;
     box-shadow:none;
-    transition:border-color .15s;
+    transition:border-color .08s;
 }
 
 .movie.selected img,
@@ -923,7 +923,7 @@ function programarPrecarga(tipo,registro,inmediata=false){
         obtenerEnlaceDirecto(tipo,registro).catch(error=>{
             console.warn('Precarga de enlace no completada:',error);
         });
-    },inmediata?0:350);
+    },inmediata?0:650);
 }
 
 async function reproducirConWorker(tipo,registro){
@@ -1549,7 +1549,7 @@ function selectMovie(card){
     clearTimeout(window.__sharkHeaderUpdateTimer);
     window.__sharkHeaderUpdateTimer=setTimeout(()=>{
         if(selectedMovie===card)renderMovieHeader(card);
-    },320);
+    },550);
 }
 
 function appendVlcSourceIcon(target){
