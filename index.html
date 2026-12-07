@@ -923,7 +923,7 @@ function programarPrecarga(tipo,registro,inmediata=false){
         obtenerEnlaceDirecto(tipo,registro).catch(error=>{
             console.warn('Precarga de enlace no completada:',error);
         });
-    },inmediata?0:650);
+    },inmediata?0:100);
 }
 
 async function reproducirConWorker(tipo,registro){
