@@ -1,5 +1,26 @@
 [
   {
+    "title": "Engendro",
+    "tmdb_id": 964849,
+    "poster": "https://image.tmdb.org/t/p/w780/iuWjbhgwjE4GIegCxWcu70d9FUl.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/original/s8ln7n1GWUqwg1uluLm1TUIJyxD.jpg",
+    "logo": "https://image.tmdb.org/t/p/w780/z5xXzDClxqlzwzY7V1rhKlEUnoA.png",
+    "overview": "En el bosque finlandés, Saga y su esposo Jon se embarcan en un nuevo capítulo como padres. La alegría de Saga se ve ensombrecida por las sospechas sobre su bebé, provocando una ruptura mientras ella se enfrenta a la inquietante verdad.",
+    "release_date": "2026-07-01",
+    "runtime": 92,
+    "genres": [
+      "Terror"
+    ],
+    "age_rating": "",
+    "match_status": "encontrada",
+    "magnet_id": "840445669",
+    "file_path": "Nightborn (2026) [Bluray 1080p][Esp]/Nightborn (2026) [Bluray 1080p][Esp].mkv",
+    "quality": "FHD",
+    "added_at": "2026-11-07T01:22:55+00:00",
+    "source_name": "Nightborn (2026) [Bluray 1080p][Esp]",
+    "logo_selection_version": 3
+  },
+  {
     "title": "Harry Potter y las Reliquias de la Muerte - Parte 2",
     "tmdb_id": 12445,
     "poster": "https://image.tmdb.org/t/p/w780/wjKy2wSlDiLLLIkM7tHnxsXG8Tp.jpg",
