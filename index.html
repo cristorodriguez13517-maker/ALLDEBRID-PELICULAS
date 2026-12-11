@@ -858,7 +858,7 @@ function iniciarPrecalentamientoTurnstile(){
         }
     });
 }
-iniciarPrecalentamientoTurnstile();
+
 
 // Turnstile se solicita únicamente al reproducir o al iniciar una acción explícita.
 
@@ -1815,18 +1815,7 @@ function filterCatalog(){
 /* CLICS DEL CATÁLOGO: delegación para ratón, táctil y mando */
 
 
-/* La tarjeta que recibe foco o toque se prepara antes de reproducir */
-function prepararTarjetaCatalogo(event,inmediata=false){
-    const card=event.target.closest('.movie');
-    if(!card||!movieRow.contains(card)||card.dataset.type!=='movie')return;
-    const item=catalog.find(entry=>entry._type==='movie'&&
-        String(entry.id||entry.tmdb_id||'')===String(card.dataset.id||''));
-    if(item)programarPrecarga('movie',item,inmediata);
-}
-movieRow.addEventListener('pointerover',event=>prepararTarjetaCatalogo(event,false));
-movieRow.addEventListener('focusin',event=>prepararTarjetaCatalogo(event,false));
-movieRow.addEventListener('pointerdown',event=>prepararTarjetaCatalogo(event,true));
-
+/* No resolver enlaces mientras se navega: la reproducción se prepara solo tras OK/clic. */
 movieRow.addEventListener('click',event=>{
 
     const card = event.target.closest('.movie');
