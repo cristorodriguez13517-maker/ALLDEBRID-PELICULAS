@@ -1543,7 +1543,7 @@ function selectMovie(card){
     clearTimeout(window.__sharkHeaderUpdateTimer);
     window.__sharkHeaderUpdateTimer=setTimeout(()=>{
         if(selectedMovie===card)renderMovieHeader(card);
-    },500);
+    },850);
 }
 
 function appendVlcSourceIcon(target){
@@ -1663,7 +1663,7 @@ function visibleCards(){
 
 /* COLUMNAS SEGÚN PANTALLA */
 
-function columns(){if(window.innerWidth<=600)return 3;return 6}
+function columns(){if(window.innerWidth<=600)return 3;if(window.innerWidth<=900)return 5;return 7}
 
 
 /* DESPLAZAMIENTO AUTOMÁTICO */
@@ -1698,8 +1698,11 @@ function focusCard(card){
     if(!card || card.hidden)return;
     const initialFrame=document.querySelector('.shark-no-initial-frame');
     if(initialFrame)initialFrame.classList.remove('shark-no-initial-frame');
-    card.focus({preventScroll:true});
-    selectMovie(card);
+    if(document.activeElement!==card){
+        card.focus({preventScroll:true});
+    }else{
+        selectMovie(card);
+    }
 }
 
 
@@ -2778,7 +2781,7 @@ iniciar();
   window.addEventListener('load',schedule,{once:true});
   const observer=new MutationObserver(schedule);
   function start(){
-    observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']});
+    observer.observe(document.body,{childList:true,subtree:true});
     schedule();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
@@ -2916,4 +2919,22 @@ iniciar();
   transform:none!important;
   backface-visibility:visible!important;
 }
+</style>
+
+
+<style id="sharktv-alldebrid-black-band-and-firetv-final">
+/* El fundido vertical del banner estaba cayendo sobre la zona de las carátulas.
+   Se conserva el sombreado lateral para el texto, pero se elimina el fundido negro inferior. */
+.header.has-banner::before,
+.header.has-banner:before{
+  background:linear-gradient(to right,rgba(0,0,0,.88) 0%,rgba(0,0,0,.42) 34%,transparent 72%)!important;
+}
+/* Asegurar que la cuadrícula y las imágenes siempre se pinten por delante del banner. */
+.content{position:relative!important;z-index:20!important;isolation:isolate!important}
+.movie-row,#movie-row,#series-grid{position:relative!important;z-index:21!important}
+.movie-row .movie,#movie-row .movie,#series-grid .movie{position:relative!important;z-index:1!important}
+.movie-row .movie img,#movie-row .movie img,#series-grid .movie img{position:relative!important;z-index:1!important}
+/* Sin animaciones ni transformaciones de tarjeta durante el foco del mando. */
+.movie-row .movie{transition:none!important;backface-visibility:visible!important}
+.movie-row .movie img{transition:none!important}
 </style>
