@@ -926,33 +926,40 @@ function programarPrecarga(tipo,registro,inmediata=false){
     },inmediata?0:100);
 }
 
-async function reproducirConWorker(tipo,registro){
-    if(reproduccionEnCurso) return;
-    clearTimeout(temporizadorPrecarga);
-    clavePrecargaProgramada='';
-    const magnetId=String(registro?.magnet_id||'');
-    const filePath=String(registro?.file_path||'');
-    if(!/^\d+$/.test(magnetId)||!filePath){
-        alert('Este título no tiene un archivo disponible en AllDebrid.');
+function reproducirConWorker(tipo,registro){
+    if(reproduccionEnCurso)return;
+    const url=String(
+        registro?.stream_url_manual||
+        registro?.stream_url||
+        registro?.url||
+        registro?.direct_url||
+        registro?.play_url||
+        ''
+    ).trim();
+    if(!url){
+        alert('Este contenido no tiene un enlace directo disponible en el catálogo.');
         return;
     }
-    statusElement.hidden = false;
-    statusElement.textContent = 'Verificando seguridad y preparando reproducción…';
+    let enlace;
+    try{
+        enlace=new URL(url);
+        if(!['https:','http:'].includes(enlace.protocol)||enlace.username||enlace.password){
+            throw new Error('Enlace no válido');
+        }
+    }catch(error){
+        alert('El enlace directo del catálogo no es válido.');
+        return;
+    }
     reproduccionEnCurso=true;
     try{
-        const url=await obtenerEnlaceDirecto(tipo,registro);
-        if(window.__sharkRecordWorker)window.__sharkRecordWorker(tipo,registro,url);
-        abrirReproductorExterno(url);
+        if(window.__sharkRecordWorker)window.__sharkRecordWorker(tipo,registro,enlace.href);
+        abrirReproductorExterno(enlace.href);
     }catch(error){
-        console.error('Error de reproducción:',error);
-        alert(error.message||'No se pudo iniciar la reproducción.');
+        console.error('Error al abrir VLC:',error);
+        alert(error.message||'No se pudo abrir VLC.');
     }finally{
         reproduccionEnCurso=false;
-        statusElement.hidden = true;
-        if(window.turnstile&&turnstileWidgetId!==null){
-            window.turnstile.reset(turnstileWidgetId);
-        }
-        }
+    }
 }
 
 
