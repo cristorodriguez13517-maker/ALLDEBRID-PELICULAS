@@ -1769,7 +1769,7 @@ function normalizarBusqueda(valor){
 }
 
 function filterCatalog(){
-    const query = normalizarBusqueda(searchInput.value);
+    const query = normalizarBusqueda(searchInput.value).split(/\s+/).filter(Boolean);
     const cards = [...movieRow.querySelectorAll('.movie')];
     let firstMatch = null;
 
@@ -1789,7 +1789,7 @@ function filterCatalog(){
             card.dataset.tmdbId
         ].join(' '));
 
-        const matches = query ? text.includes(query)  : (!searchInput.classList.contains('active') || index < columns());
+        const matches = query.length ? query.every(word => (searchableText || text).includes(word))  : (!searchInput.classList.contains('active') || index < columns());
 
         // Aplicar el ocultamiento también directamente en el estilo inline.
         // Esto evita que cualquier regla CSS del diseño fuerce display:block
