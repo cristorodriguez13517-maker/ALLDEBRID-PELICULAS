@@ -2711,6 +2711,41 @@ iniciar();
 }
 </style>
 
+
+<style id="sharktv-peliculas-left-start-shortcut-banner">
+/* Inicio de la fila siempre a la izquierda: + CONTENIDO ocupa la primera
+   posición del catálogo y no se centra junto con las demás carátulas. */
+#movie-row{
+  margin-left:0!important;
+  margin-right:auto!important;
+  justify-content:start!important;
+  justify-items:start!important;
+}
+@media screen and (min-width:901px){
+  #movie-row{width:913px!important;max-width:calc(100vw - 40px)!important;}
+  .header-info,#header-info{
+    position:absolute!important;
+    left:24px!important;
+    right:auto!important;
+  }
+}
+@media screen and (min-width:601px) and (max-width:900px){
+  #movie-row{width:853px!important;max-width:calc(100vw - 32px)!important;}
+  .header-info,#header-info{
+    position:absolute!important;
+    left:24px!important;
+    right:auto!important;
+  }
+}
+@media screen and (max-width:600px){
+  #movie-row{margin-left:0!important;margin-right:0!important;}
+  .header-info,#header-info{
+    left:15px!important;
+    right:15px!important;
+  }
+}
+</style>
+
 </body>
 </html>
 
