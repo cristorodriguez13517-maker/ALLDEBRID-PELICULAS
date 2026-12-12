@@ -2184,8 +2184,19 @@ async function iniciar(){
 
     requestAnimationFrame(()=>{
         requestAnimationFrame(()=>{
-            const firstContent=visibleCards().find(card=>card.dataset.type!=='shortcut');
-            if(firstContent)focusCard(firstContent);
+            const cards=Array.from(movieRow.querySelectorAll('.movie:not([hidden])'));
+            const firstContent=cards.find(card=>card.dataset.type!=='shortcut');
+
+            /* Al iniciar, mostrar la fila 1 y su banner sin marcar ninguna
+               carátula. El primer movimiento del mando enfocará la tarjeta 1
+               (+ CONTENIDO), desde la izquierda. */
+            cards.forEach((card,index)=>{
+                card.classList.toggle('shark-row-hidden',Math.floor(index/columns())!==0);
+                card.classList.remove('selected');
+            });
+            movieRow.dataset.visibleRow='0';
+            selectedMovie=null;
+            if(firstContent)renderMovieHeader(firstContent);
         });
     });
 
