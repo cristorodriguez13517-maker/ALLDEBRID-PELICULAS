@@ -1526,10 +1526,24 @@ function limpiarBanner(){
 /* SELECCIONAR CONTENIDO */
 
 function updateCatalogViewport(card){
-    // No convertir toda la cuadrícula en un contenedor de una sola fila:
-    // dejamos que el navegador desplace la página hasta la tarjeta enfocada.
+    // Mantener la selección en la tercera posición visible mientras avanza el carrusel.
     if(!card || card.hidden)return;
-    card.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'});
+    const row=movieRow;
+    const cards=visibleCards();
+    const index=cards.indexOf(card);
+    if(!row || index<0)return;
+    if(index===0){
+        row.scrollLeft=0;
+        return;
+    }
+    const rowRect=row.getBoundingClientRect();
+    const cardRect=card.getBoundingClientRect();
+    const currentLeft=cardRect.left-rowRect.left+row.scrollLeft;
+    const gap=parseFloat(getComputedStyle(row).columnGap)||13;
+    const slot=Math.min(2,index);
+    const target=currentLeft-slot*(card.getBoundingClientRect().width+gap);
+    const max=Math.max(0,row.scrollWidth-row.clientWidth);
+    row.scrollLeft=Math.max(0,Math.min(max,target));
 }
 function selectMovie(card){
     if(!card || card.hidden)return;
@@ -2095,18 +2109,15 @@ document.addEventListener('keydown',event=>{
     /* DERECHA */
 
     if(right){
-
-        next = Math.min(index + 1,cards.length - 1);
-
+        // Carrusel circular: desde la última carátula vuelve a la primera.
+        next = (index + 1) % cards.length;
     }
-
 
     /* IZQUIERDA */
 
     else if(left){
-
-        next = index > 0 ? index - 1 : index;
-
+        // También permite recorrer hacia atrás desde la primera hasta la última.
+        next = (index - 1 + cards.length) % cards.length;
     }
 
 
