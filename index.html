@@ -3298,3 +3298,47 @@ iniciar();
   #movie-row{width:845px!important;max-width:calc(100vw - 24px)!important;margin-left:auto!important;margin-right:auto!important;grid-auto-columns:130px!important;gap:13px!important;}
 }
 </style>
+
+<style id="sharktv-peliculas-complete-selection-frame">
+/* Marco rojo completo superpuesto a toda la carátula, sin modificar sus medidas. */
+#movie-row > .movie{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:visible!important;
+}
+#movie-row > .movie > img,
+#movie-row > .movie .youtube-catalog-artwork{
+  position:relative!important;
+  z-index:1!important;
+}
+#movie-row > .movie.selected::after,
+#movie-row > .movie:focus::after,
+#movie-row > .movie:focus-visible::after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  box-sizing:border-box!important;
+  z-index:9999!important;
+  border:3px solid #e50914!important;
+  border-radius:12px!important;
+  outline:none!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  pointer-events:none!important;
+}
+#movie-row > .movie.selected > img,
+#movie-row > .movie:focus > img,
+#movie-row > .movie:focus-visible > img{
+  border-color:transparent!important;
+}
+#movie-row > .movie.youtube-catalog-card.selected,
+#movie-row > .movie.youtube-catalog-card:focus,
+#movie-row > .movie.youtube-catalog-card:focus-visible{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+</style>
