@@ -3119,3 +3119,41 @@ iniciar();
   }
 }
 </style>
+
+
+<style id="sharktv-alldebrid-peliculas-poster-visible-size">
+/* Igualar el área visible del póster a INICIO: el marco no resta píxeles a la imagen. */
+@media screen and (min-width:601px){
+  #movie-row{
+    display:grid!important;
+    grid-template-columns:repeat(6,130px)!important;
+    grid-auto-columns:130px!important;
+    column-gap:13px!important;row-gap:13px!important;gap:13px!important;
+  }
+  #movie-row > a.movie{
+    box-sizing:border-box!important;
+    display:block!important;
+    flex:0 0 130px!important;
+    width:130px!important;min-width:130px!important;max-width:130px!important;
+    height:180px!important;min-height:180px!important;max-height:180px!important;
+    aspect-ratio:13/18!important;
+  }
+  #movie-row > a.movie > img{
+    display:block!important;box-sizing:border-box!important;
+    width:130px!important;min-width:130px!important;max-width:130px!important;
+    height:180px!important;min-height:180px!important;max-height:180px!important;
+    padding:0!important;margin:0!important;
+    border:0!important;outline:0!important;box-shadow:none!important;
+    object-fit:cover!important;object-position:center!important;
+  }
+  #movie-row > a.movie.selected > img,
+  #movie-row > a.movie:focus-visible > img{
+    outline:3px solid #e50914!important;
+    outline-offset:-3px!important;
+  }
+  #movie-row > a.movie.youtube-catalog-card{
+    width:130px!important;min-width:130px!important;max-width:130px!important;
+    height:180px!important;min-height:180px!important;max-height:180px!important;
+  }
+}
+</style>
