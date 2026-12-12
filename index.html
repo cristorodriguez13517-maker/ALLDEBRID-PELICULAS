@@ -1789,7 +1789,7 @@ function filterCatalog(){
             card.dataset.tmdbId
         ].join(' '));
 
-        const matches = query.length ? query.every(word => (searchableText || text).includes(word))  : (!searchInput.classList.contains('active') || index < columns());
+        const matches = query.length ? query.every(word => text.includes(word))  : (!searchInput.classList.contains('active') || index < columns());
 
         // Aplicar el ocultamiento también directamente en el estilo inline.
         // Esto evita que cualquier regla CSS del diseño fuerce display:block
