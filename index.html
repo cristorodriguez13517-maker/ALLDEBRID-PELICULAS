@@ -2516,6 +2516,40 @@ iniciar();
 }
 </style>
 
+
+<style id="sharktv-plus-content-red-frame-overlay">
+/* El marco de + CONTENIDO se pinta en una capa superior a la ilustración. */
+.movie-row .movie.youtube-catalog-card{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+}
+.movie-row .movie.youtube-catalog-card .youtube-catalog-artwork{
+  position:absolute!important;
+  inset:0!important;
+  z-index:1!important;
+}
+.movie-row .movie.youtube-catalog-card.selected::after,
+.movie-row .movie.youtube-catalog-card:focus-visible::after{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:20!important;
+  display:block!important;
+  box-sizing:border-box!important;
+  border:3px solid #e50914!important;
+  border-radius:12px!important;
+  pointer-events:none!important;
+  background:transparent!important;
+}
+.movie-row .movie.youtube-catalog-card.selected,
+.movie-row .movie.youtube-catalog-card:focus-visible{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+</style>
+
 </body>
 </html>
 
