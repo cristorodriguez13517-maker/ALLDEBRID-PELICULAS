@@ -1795,6 +1795,11 @@ function filterCatalog(){
         if (matches && !firstMatch) firstMatch = card;
     });
 
+    // Igual que en PELICULAS: al buscar hay que liberar todas las filas.
+    // Si permanece shark-row-hidden, la coincidencia existe pero sigue invisible
+    // hasta que la navegación con el mando cambie de fila.
+    cards.forEach(card => card.classList.remove('shark-row-hidden'));
+
     sharkVisibleCards = cards.filter(card => !card.hidden);
     sharkLastFocusedRow = -1;
 
