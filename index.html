@@ -1690,6 +1690,16 @@ function scrollToCard(card){
 function focusCard(card){
     if(!card || card.hidden)return;
     document.querySelectorAll('.shark-no-initial-frame').forEach(el=>el.classList.remove('shark-no-initial-frame'));
+    const cards=Array.from(movieRow.querySelectorAll('.movie:not([hidden])'));
+    const index=cards.indexOf(card);
+    const cols=columns();
+    if(index>=0){
+        const currentRow=Math.floor(index/cols);
+        cards.forEach((item,itemIndex)=>{
+            item.classList.toggle('shark-row-hidden',Math.floor(itemIndex/cols)!==currentRow);
+        });
+        movieRow.dataset.visibleRow=String(currentRow);
+    }
     card.focus({preventScroll:true});
     selectMovie(card);
 }
@@ -2087,14 +2097,17 @@ document.addEventListener('keydown',event=>{
 
     /* DERECHA */
 
+    const rowStart=Math.floor(index/cols)*cols;
+    const rowEnd=Math.min(rowStart+cols-1,cards.length-1);
+
     if(right){
-        next = Math.min(index + 1,cards.length - 1);
+        next = Math.min(index + 1,rowEnd);
     }
 
     /* IZQUIERDA */
 
     else if(left){
-        next = Math.max(index - 1,0);
+        next = Math.max(index - 1,rowStart);
     }
 
 
@@ -2538,6 +2551,69 @@ iniciar();
 }
 </style>
 
+
+<style id="sharktv-peliculas-single-visible-row">
+/* Solo se muestra la fila activa; arriba/abajo cambia de bloque de seis. */
+#movie-row{
+  display:grid!important;
+  grid-auto-flow:row!important;
+  grid-template-columns:repeat(6,140px)!important;
+  grid-auto-rows:194px!important;
+  grid-auto-columns:140px!important;
+  height:202px!important;min-height:202px!important;max-height:202px!important;
+  overflow:hidden!important;
+  align-content:start!important;align-items:start!important;
+  justify-content:start!important;justify-items:start!important;
+  gap:0 13px!important;
+  padding:3px 4px 5px!important;
+  box-sizing:border-box!important;
+}
+#movie-row > .movie.shark-row-hidden{display:none!important}
+#movie-row > .movie:not(.shark-row-hidden){
+  display:block!important;
+  width:140px!important;min-width:140px!important;max-width:140px!important;
+  height:194px!important;min-height:194px!important;max-height:194px!important;
+  margin:0!important;
+}
+#movie-row > .movie:not(.shark-row-hidden) > img{
+  display:block!important;
+  width:140px!important;min-width:140px!important;max-width:140px!important;
+  height:194px!important;min-height:194px!important;max-height:194px!important;
+  object-fit:cover!important;object-position:center!important;
+}
+@media screen and (min-width:601px) and (max-width:900px){
+ #movie-row{
+  grid-template-columns:repeat(6,130px)!important;
+  grid-auto-rows:180px!important;grid-auto-columns:130px!important;
+  height:188px!important;min-height:188px!important;max-height:188px!important;
+ }
+ #movie-row > .movie:not(.shark-row-hidden){
+  width:130px!important;min-width:130px!important;max-width:130px!important;
+  height:180px!important;min-height:180px!important;max-height:180px!important;
+ }
+ #movie-row > .movie:not(.shark-row-hidden) > img{
+  width:130px!important;min-width:130px!important;max-width:130px!important;
+  height:180px!important;min-height:180px!important;max-height:180px!important;
+ }
+}
+@media screen and (max-width:600px){
+ #movie-row{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-auto-rows:150px!important;
+  height:158px!important;min-height:158px!important;max-height:158px!important;
+  width:100%!important;max-width:100%!important;
+  gap:0 8px!important;padding:3px 4px 5px!important;
+ }
+ #movie-row > .movie:not(.shark-row-hidden){
+  width:100%!important;min-width:0!important;max-width:none!important;
+  height:150px!important;min-height:150px!important;max-height:150px!important;
+ }
+ #movie-row > .movie:not(.shark-row-hidden) > img{
+  width:100%!important;min-width:0!important;max-width:none!important;
+  height:150px!important;min-height:150px!important;max-height:150px!important;
+ }
+}
+</style>
 </body>
 </html>
 
