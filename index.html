@@ -3170,3 +3170,62 @@ iniciar();
   }
 }
 </style>
+
+
+<style id="sharktv-peliculas-selection-frame-and-row-fit">
+/* Marco de selección superpuesto: visible al navegar con mando, sin cambiar el tamaño. */
+#movie-row > .movie{
+  position:relative!important;
+  overflow:visible!important;
+  transform:none!important;
+  transition:none!important;
+}
+#movie-row > .movie > img,
+#movie-row > .movie .youtube-catalog-artwork{
+  position:relative!important;
+  z-index:1!important;
+}
+#movie-row > .movie.selected::after,
+#movie-row > .movie:focus::after,
+#movie-row > .movie:focus-visible::after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:50!important;
+  box-sizing:border-box!important;
+  border:3px solid #e50914!important;
+  border-radius:12px!important;
+  background:transparent!important;
+  pointer-events:none!important;
+}
+#movie-row > .movie.selected > img,
+#movie-row > .movie:focus > img,
+#movie-row > .movie:focus-visible > img{
+  border-color:transparent!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+#movie-row > .movie.youtube-catalog-card.selected,
+#movie-row > .movie.youtube-catalog-card:focus,
+#movie-row > .movie.youtube-catalog-card:focus-visible{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+#movie-row > .movie.youtube-catalog-card .youtube-catalog-artwork{
+  position:absolute!important;
+  inset:0!important;
+  z-index:1!important;
+}
+/* La fila deja de limitarse a 180px: así caben completas las tarjetas de 194px.
+   Se acerca ligeramente al banner sin recortar el borde superior. */
+#movie-row{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  margin-top:8px!important;
+  align-content:start!important;
+}
+</style>
