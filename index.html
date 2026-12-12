@@ -2459,6 +2459,63 @@ iniciar();
 }
 </style>
 
+
+<style id="sharktv-alldebrid-peliculas-larger-posters">
+/* Aumentar carátulas en AllDebrid Películas; + CONTENIDO mantiene exactamente el mismo tamaño. */
+@media screen and (min-width:901px){
+  .movie-row{
+    grid-template-columns:repeat(6,150px)!important;
+    grid-auto-columns:150px!important;
+    gap:13px!important;
+    height:208px!important;
+    max-height:208px!important;
+  }
+  .movie-row .movie,
+  .movie-row .movie.youtube-catalog-card{
+    box-sizing:border-box!important;
+    width:150px!important;min-width:150px!important;max-width:150px!important;
+    height:208px!important;min-height:208px!important;max-height:208px!important;
+    aspect-ratio:150/208!important;
+  }
+  .movie-row .movie img{
+    width:150px!important;min-width:150px!important;max-width:150px!important;
+    height:208px!important;min-height:208px!important;max-height:208px!important;
+    object-fit:cover!important;object-position:center!important;
+  }
+}
+@media screen and (min-width:601px) and (max-width:900px){
+  .movie-row{
+    grid-template-columns:repeat(5,140px)!important;
+    grid-auto-columns:140px!important;
+    gap:13px!important;
+    height:194px!important;
+    max-height:194px!important;
+  }
+  .movie-row .movie,
+  .movie-row .movie.youtube-catalog-card{
+    box-sizing:border-box!important;
+    width:140px!important;min-width:140px!important;max-width:140px!important;
+    height:194px!important;min-height:194px!important;max-height:194px!important;
+    aspect-ratio:140/194!important;
+  }
+  .movie-row .movie img{
+    width:140px!important;min-width:140px!important;max-width:140px!important;
+    height:194px!important;min-height:194px!important;max-height:194px!important;
+    object-fit:cover!important;object-position:center!important;
+  }
+}
+@media screen and (max-width:600px){
+  .movie-row{height:auto!important;max-height:none!important;}
+  .movie-row .movie,
+  .movie-row .movie.youtube-catalog-card{
+    width:100%!important;min-width:0!important;max-width:none!important;
+    height:auto!important;min-height:0!important;max-height:none!important;
+    aspect-ratio:2/3!important;
+  }
+  .movie-row .movie img{width:100%!important;height:100%!important;max-width:none!important;}
+}
+</style>
+
 </body>
 </html>
 
