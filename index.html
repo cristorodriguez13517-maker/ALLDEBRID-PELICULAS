@@ -3623,3 +3623,110 @@ iniciar();
  }
 }
 </style>
+
+
+<style id="sharktv-peliculas-one-row-final-fix">
+/* Mostrar una sola fila a la vez. + CONTENIDO ocupa solo la primera posición
+   del catálogo y queda oculto automáticamente al seleccionar otra fila. */
+#movie-row{
+  display:grid!important;
+  grid-auto-flow:row!important;
+  grid-template-columns:repeat(6,140px)!important;
+  grid-template-rows:194px!important;
+  grid-auto-rows:194px!important;
+  grid-auto-columns:140px!important;
+  height:202px!important;
+  min-height:202px!important;
+  max-height:202px!important;
+  overflow:hidden!important;
+  align-content:start!important;
+  align-items:start!important;
+  justify-content:start!important;
+  justify-items:start!important;
+  gap:13px!important;
+  padding:3px 4px 5px!important;
+  margin-left:0!important;
+  margin-right:auto!important;
+  box-sizing:border-box!important;
+}
+#movie-row > .movie.shark-row-hidden{display:none!important}
+#movie-row > .movie:not(.shark-row-hidden){
+  display:block!important;
+  grid-row:1!important;
+  width:140px!important;
+  min-width:140px!important;
+  max-width:140px!important;
+  height:194px!important;
+  min-height:194px!important;
+  max-height:194px!important;
+}
+#movie-row > .movie:not(.shark-row-hidden) > img{
+  display:block!important;
+  width:140px!important;
+  min-width:140px!important;
+  max-width:140px!important;
+  height:194px!important;
+  min-height:194px!important;
+  max-height:194px!important;
+  object-fit:cover!important;
+  object-position:center!important;
+}
+@media screen and (min-width:601px) and (max-width:900px){
+  #movie-row{
+    grid-template-columns:repeat(6,130px)!important;
+    grid-template-rows:180px!important;
+    grid-auto-rows:180px!important;
+    grid-auto-columns:130px!important;
+    height:188px!important;
+    min-height:188px!important;
+    max-height:188px!important;
+  }
+  #movie-row > .movie:not(.shark-row-hidden){
+    width:130px!important;
+    min-width:130px!important;
+    max-width:130px!important;
+    height:180px!important;
+    min-height:180px!important;
+    max-height:180px!important;
+  }
+  #movie-row > .movie:not(.shark-row-hidden) > img{
+    width:130px!important;
+    min-width:130px!important;
+    max-width:130px!important;
+    height:180px!important;
+    min-height:180px!important;
+    max-height:180px!important;
+  }
+}
+@media screen and (max-width:600px){
+  #movie-row{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-template-rows:150px!important;
+    grid-auto-rows:150px!important;
+    width:100%!important;
+    max-width:100%!important;
+    height:158px!important;
+    min-height:158px!important;
+    max-height:158px!important;
+    overflow:hidden!important;
+    gap:8px!important;
+    padding:3px 4px 5px!important;
+  }
+  #movie-row > .movie:not(.shark-row-hidden){
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:150px!important;
+    min-height:150px!important;
+    max-height:150px!important;
+  }
+  #movie-row > .movie:not(.shark-row-hidden) > img{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:150px!important;
+    min-height:150px!important;
+    max-height:150px!important;
+  }
+}
+</style>
