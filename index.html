@@ -1813,11 +1813,9 @@ function filterCatalog(){
         statusElement.hidden = false;
         statusElement.textContent = 'No se han encontrado contenidos.';
     } else {
-        statusElement.hidden = cards.length === 0;
-        if (cards.length) {
-            const statusMessage = statusElement.textContent || '';
-            if (statusMessage === 'No se han encontrado contenidos.') statusElement.textContent = '';
-        }
+        limpiarBanner();
+        statusElement.hidden = true;
+        statusElement.textContent = '';
     }
 }
 
