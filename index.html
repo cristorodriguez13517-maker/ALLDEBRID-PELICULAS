@@ -3229,3 +3229,77 @@ iniciar();
   align-content:start!important;
 }
 </style>
+
+
+<style id="sharktv-peliculas-single-horizontal-row">
+/* Mostrar todas las películas en una sola fila horizontal, sin crear filas inferiores. */
+#movie-row{
+  display:grid!important;
+  grid-auto-flow:column!important;
+  grid-template-columns:none!important;
+  grid-template-rows:1fr!important;
+  grid-auto-rows:194px!important;
+  grid-auto-columns:140px!important;
+  width:100%!important;
+  height:194px!important;
+  min-height:194px!important;
+  max-height:194px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  align-content:start!important;
+  align-items:start!important;
+  justify-content:start!important;
+  justify-items:start!important;
+  gap:13px!important;
+  padding:3px 4px 5px!important;
+  margin-top:8px!important;
+  box-sizing:border-box!important;
+  scrollbar-width:none!important;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+}
+#movie-row::-webkit-scrollbar{display:none!important}
+#movie-row > .movie,
+#movie-row > .movie.youtube-catalog-card{
+  grid-row:1!important;
+  width:140px!important;min-width:140px!important;max-width:140px!important;
+  height:194px!important;min-height:194px!important;max-height:194px!important;
+  margin:0!important;
+}
+#movie-row > .movie > img{
+  width:140px!important;min-width:140px!important;max-width:140px!important;
+  height:194px!important;min-height:194px!important;max-height:194px!important;
+  object-fit:cover!important;
+}
+@media screen and (min-width:601px) and (max-width:900px){
+  #movie-row{
+    grid-auto-rows:180px!important;grid-auto-columns:130px!important;
+    height:180px!important;min-height:180px!important;max-height:180px!important;
+  }
+  #movie-row > .movie,
+  #movie-row > .movie.youtube-catalog-card{
+    width:130px!important;min-width:130px!important;max-width:130px!important;
+    height:180px!important;min-height:180px!important;max-height:180px!important;
+  }
+  #movie-row > .movie > img{
+    width:130px!important;min-width:130px!important;max-width:130px!important;
+    height:180px!important;min-height:180px!important;max-height:180px!important;
+  }
+}
+@media screen and (max-width:600px){
+  #movie-row{
+    grid-auto-rows:150px!important;grid-auto-columns:100px!important;
+    height:150px!important;min-height:150px!important;max-height:150px!important;
+    gap:10px!important;
+  }
+  #movie-row > .movie,
+  #movie-row > .movie.youtube-catalog-card{
+    width:100px!important;min-width:100px!important;max-width:100px!important;
+    height:150px!important;min-height:150px!important;max-height:150px!important;
+  }
+  #movie-row > .movie > img{
+    width:100px!important;min-width:100px!important;max-width:100px!important;
+    height:150px!important;min-height:150px!important;max-height:150px!important;
+  }
+}
+</style>
