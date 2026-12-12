@@ -1781,22 +1781,10 @@ function filterCatalog(){
     let firstMatch = null;
 
     cards.forEach((card,index) => {
-        const text = normalizarBusqueda([
-            card.dataset.title,
-            card.dataset.originalTitle,
-            card.dataset.alternativeTitle,
-            card.dataset.youtubeTitle,
-            card.dataset.year,
-            card.dataset.genres,
-            card.dataset.quality,
-            card.dataset.age,
-            card.dataset.overview,
-            card.dataset.description,
-            card.dataset.fileName,
-            card.dataset.tmdbId
-        ].join(' '));
+        const titleText = normalizarBusqueda([card.dataset.title,card.dataset.originalTitle,card.dataset.alternativeTitle,card.dataset.youtubeTitle].join(' '));
+        const titleWords = titleText.split(/\s+/).filter(Boolean);
 
-        const matches = query.length ? query.every(word => text.includes(word))  : (!searchInput.classList.contains('active') || index < columns());
+        const matches = query.length ? query.every(word => titleWords.some(titleWord => titleWord.startsWith(word)))  : (!searchInput.classList.contains('active') || index < columns());
 
         // Aplicar el ocultamiento también directamente en el estilo inline.
         // Esto evita que cualquier regla CSS del diseño fuerce display:block
