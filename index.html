@@ -1739,13 +1739,7 @@ function openSearch(){
     searchInput.classList.add('active');
     searchInput.focus();
     filterCatalog();
-    movieRow.querySelectorAll('.movie').forEach(card=>{
-        card.hidden=true;
-        card.style.setProperty('display','none','important');
-        card.setAttribute('aria-hidden','true');
-        card.classList.remove('selected');
-    });
-    sharkVisibleCards=null;
+
 }
 
 
@@ -1779,7 +1773,7 @@ function filterCatalog(){
     const cards = [...movieRow.querySelectorAll('.movie')];
     let firstMatch = null;
 
-    cards.forEach(card => {
+    cards.forEach((card,index) => {
         const text = normalizarBusqueda([
             card.dataset.title,
             card.dataset.originalTitle,
@@ -1795,7 +1789,7 @@ function filterCatalog(){
             card.dataset.tmdbId
         ].join(' '));
 
-        const matches = query ? text.includes(query) : !searchInput.classList.contains('active');
+        const matches = query ? text.includes(query)  : (!searchInput.classList.contains('active') || index < columns());
 
         // Aplicar el ocultamiento también directamente en el estilo inline.
         // Esto evita que cualquier regla CSS del diseño fuerce display:block
