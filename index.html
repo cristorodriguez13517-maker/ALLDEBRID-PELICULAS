@@ -3303,3 +3303,28 @@ iniciar();
   }
 }
 </style>
+
+
+<style id="sharktv-peliculas-six-visible-posters">
+/* Ventana horizontal de seis carátulas visibles; el resto se recorre lateralmente. */
+@media screen and (min-width:901px){
+  #movie-row{
+    width:905px!important;
+    max-width:calc(100vw - 30px)!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    grid-auto-columns:140px!important;
+    gap:13px!important;
+  }
+}
+@media screen and (min-width:601px) and (max-width:900px){
+  #movie-row{
+    width:845px!important;
+    max-width:calc(100vw - 24px)!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    grid-auto-columns:130px!important;
+    gap:13px!important;
+  }
+}
+</style>
