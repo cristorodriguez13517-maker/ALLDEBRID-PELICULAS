@@ -2183,16 +2183,17 @@ async function iniciar(){
     requestAnimationFrame(()=>{
         requestAnimationFrame(()=>{
             const cards=Array.from(movieRow.querySelectorAll('.movie'));
-            cards.forEach(card=>{
-                card.hidden=true;
-                card.style.setProperty('display','none','important');
-                card.setAttribute('aria-hidden','true');
-                card.classList.remove('shark-row-hidden','selected');
+            cards.forEach((card,index)=>{
+                card.hidden=false;
+                card.style.removeProperty('display');
+                card.removeAttribute('aria-hidden');
+                card.classList.toggle('shark-row-hidden',Math.floor(index/columns())!==0);
+                card.classList.remove('selected');
             });
             movieRow.dataset.visibleRow='0';
             selectedMovie=null;
-            limpiarBanner();
-            statusElement.hidden=true;
+            const firstContent=cards.find(card=>card.dataset.type!=='shortcut');
+            if(firstContent)renderMovieHeader(firstContent);
         });
     });
 
