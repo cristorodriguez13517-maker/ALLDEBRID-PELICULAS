@@ -1783,7 +1783,7 @@ function filterCatalog(){
             card.dataset.tmdbId
         ].join(' '));
 
-        const matches = !query || text.includes(query);
+        const matches = !!query && text.includes(query);
 
         // Aplicar el ocultamiento también directamente en el estilo inline.
         // Esto evita que cualquier regla CSS del diseño fuerce display:block
@@ -2184,19 +2184,17 @@ async function iniciar(){
 
     requestAnimationFrame(()=>{
         requestAnimationFrame(()=>{
-            const cards=Array.from(movieRow.querySelectorAll('.movie:not([hidden])'));
-            const firstContent=cards.find(card=>card.dataset.type!=='shortcut');
-
-            /* Al iniciar, mostrar la fila 1 y su banner sin marcar ninguna
-               carátula. El primer movimiento del mando enfocará la tarjeta 1
-               (+ CONTENIDO), desde la izquierda. */
-            cards.forEach((card,index)=>{
-                card.classList.toggle('shark-row-hidden',Math.floor(index/columns())!==0);
-                card.classList.remove('selected');
+            const cards=Array.from(movieRow.querySelectorAll('.movie'));
+            cards.forEach(card=>{
+                card.hidden=true;
+                card.style.setProperty('display','none','important');
+                card.setAttribute('aria-hidden','true');
+                card.classList.remove('shark-row-hidden','selected');
             });
             movieRow.dataset.visibleRow='0';
             selectedMovie=null;
-            if(firstContent)renderMovieHeader(firstContent);
+            limpiarBanner();
+            statusElement.hidden=true;
         });
     });
 
