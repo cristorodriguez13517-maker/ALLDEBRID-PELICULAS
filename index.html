@@ -2183,7 +2183,7 @@ async function iniciar(){
     requestAnimationFrame(()=>{
         requestAnimationFrame(()=>{
             const firstContent=visibleCards().find(card=>card.dataset.type!=='shortcut');
-            if(firstContent)renderMovieHeader(firstContent);
+            if(firstContent)focusCard(firstContent);
         });
     });
 
