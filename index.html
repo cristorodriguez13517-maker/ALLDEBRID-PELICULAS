@@ -2827,6 +2827,17 @@ iniciar();
 }
 </style>
 
+
+<style id="sharktv-alldebrid-peliculas-horizontal-shortcut-first">
+/* En horizontal, la cuadrícula debe comenzar por la izquierda:
+   el acceso + CONTENIDO es el primer elemento del DOM y no debe acabar a la derecha. */
+@media screen and (min-width:601px){
+  #movie-row{
+    direction:ltr!important;
+  }
+}
+</style>
+
 </body>
 </html>
 
