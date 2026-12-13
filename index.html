@@ -2838,6 +2838,17 @@ iniciar();
 }
 </style>
 
+
+<style id="sharktv-alldebrid-peliculas-hide-duplicate-shortcut">
+/* Dejar un único acceso + CONTENIDO: conservar el primero y ocultar cualquier copia al final. */
+@media screen and (min-width:601px){
+  #movie-row > .movie.youtube-catalog-card:not(:first-child),
+  #movie-row > .movie[data-type="shortcut"]:not(:first-child){
+    display:none!important;
+  }
+}
+</style>
+
 </body>
 </html>
 
