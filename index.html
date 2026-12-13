@@ -2849,6 +2849,24 @@ iniciar();
 }
 </style>
 
+
+<style id="sharktv-alldebrid-peliculas-force-shortcut-first-horizontal">
+/* Colocar explícitamente + CONTENIDO en la primera columna de la fila horizontal. */
+@media screen and (min-width:601px){
+  #movie-row{
+    direction:ltr!important;
+    grid-auto-flow:column!important;
+  }
+  #movie-row > .movie.youtube-catalog-card,
+  #movie-row > .movie[data-type="shortcut"]{
+    order:-9999!important;
+    grid-column:1!important;
+    grid-row:1!important;
+    justify-self:start!important;
+  }
+}
+</style>
+
 </body>
 </html>
 
