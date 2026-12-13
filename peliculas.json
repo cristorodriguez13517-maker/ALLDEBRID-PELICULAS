@@ -1,5 +1,115 @@
 [
   {
+    "title": "The Gallerist",
+    "tmdb_id": 1379537,
+    "poster": "https://image.tmdb.org/t/p/w780/nUtibT5DJzOUOBbBHcVquRnmEqI.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/original/wGhCtIvzi9GSV6v2WymX7GQfxuT.jpg",
+    "logo": "https://image.tmdb.org/t/p/w780/vkdQvTWf5VYYIhAz6nHLBaGWI87.png",
+    "overview": "Una galerista desesperada por triunfar hace pasar un cadáver por arte y convierte su exposición en una arriesgada apuesta por la fama.",
+    "release_date": "2026-12-04",
+    "runtime": 94,
+    "genres": [
+      "Comedia",
+      "Drama"
+    ],
+    "age_rating": "",
+    "match_status": "encontrada",
+    "magnet_id": "908624687",
+    "file_path": "The Gallerist (2026) [4k 2160p][Esp]/The Gallerist (2026) [4k 2160p][Esp].mkv",
+    "quality": "4K",
+    "added_at": "2026-12-13T01:56:09+00:00",
+    "source_name": "The Gallerist (2026) [4k 2160p][Esp]",
+    "logo_selection_version": 3
+  },
+  {
+    "title": "Mother Mary",
+    "tmdb_id": 1102883,
+    "poster": "https://image.tmdb.org/t/p/w780/d4CWItPJIjdnnRsao1DPBO3u5AD.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/original/pRrH098VPYiUtDwKOm2mVXVQZdf.jpg",
+    "logo": "https://image.tmdb.org/t/p/w780/jgxTAD0MidSRbvoiiGyGba3YAsS.png",
+    "overview": "La intensa relación entre la cantante de pop Mary y Sam, una antigua amiga suya, diseñadora de moda, que se vuelven a reunir tras la necesidad de la primera de un vestido para su nueva gira de conciertos.",
+    "release_date": "2026-04-16",
+    "runtime": 112,
+    "genres": [
+      "Música",
+      "Suspense",
+      "Drama"
+    ],
+    "age_rating": "",
+    "match_status": "encontrada",
+    "magnet_id": "908623988",
+    "file_path": "Mother Mary (2026) [4K 2160p][Esp]/Mother Mary (2026) [4K 2160p][Esp].mkv",
+    "quality": "4K",
+    "added_at": "2026-12-13T01:55:25+00:00",
+    "source_name": "Mother Mary (2026) [4K 2160p][Esp]",
+    "logo_selection_version": 3
+  },
+  {
+    "title": "Hombre de guerra",
+    "tmdb_id": 1705729,
+    "poster": "https://image.tmdb.org/t/p/w780/7GgfYK5bd66Er4LIVXc3u1DPxP9.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/original/jEvff0AJue5DtzNd2rvFDgSNVuH.jpg",
+    "logo": "https://image.tmdb.org/t/p/w780/q4ezwQC0SaYw3Ktbk5cXVyWl50m.png",
+    "overview": "Cuando una trabajadora humanitaria desaparece en las primeras horas de la guerra en Ucrania, un antiguo agente de los Navy SEAL y de la CIA cruza el país destrozado para llevarla de vuelta. Se enfrenta a mercenarios que se enfrentan a sus casas, líneas de batalla cambiantes y fantasmas que creía haber dejado atrás.",
+    "release_date": "2026-07-03",
+    "runtime": 111,
+    "genres": [
+      "Acción",
+      "Suspense",
+      "Bélica"
+    ],
+    "age_rating": "",
+    "match_status": "encontrada",
+    "magnet_id": "908619743",
+    "file_path": "Hombre de guerra (Man of War) (2026) [4K 2160p][Esp]/Hombre de guerra (Man of War) (2026) [4K 2160p][Esp].mkv",
+    "quality": "4K",
+    "added_at": "2026-12-13T01:52:22+00:00",
+    "source_name": "Hombre de guerra (Man of War) (2026) [4K 2160p][Esp]",
+    "logo_selection_version": 3
+  },
+  {
+    "title": "Riff Raff!",
+    "tmdb_id": 1623004,
+    "poster": "https://image.tmdb.org/t/p/w780/yxWBErlkHaQEsfXoeGisMHZgLzR.jpg",
+    "backdrop": "",
+    "logo": "",
+    "overview": "",
+    "release_date": "2026-06-28",
+    "runtime": 13,
+    "genres": [
+      "Comedia"
+    ],
+    "age_rating": "",
+    "match_status": "encontrada",
+    "magnet_id": "908617931",
+    "file_path": "Riff Raff (2026) [4k 2160p][Esp]/Riff Raff (2026) [4k 2160p][Esp].mkv",
+    "quality": "4K",
+    "added_at": "2026-12-13T01:51:44+00:00",
+    "source_name": "Riff Raff (2026) [4k 2160p][Esp]",
+    "logo_selection_version": 3
+  },
+  {
+    "title": "Scorpion",
+    "tmdb_id": 1767284,
+    "poster": "https://image.tmdb.org/t/p/w780/lf8LEQi8krRSBeKMIeN9JGzj4Xn.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/original/4HGguU2fNzhw3GRa1KQ6vGiHLWB.jpg",
+    "logo": "",
+    "overview": "Un asesino de la CIA pasa a la clandestinidad tras cargar con la culpa de una misión fallida. Para proteger a su hija, debe acabar con el jefe de la agencia que le tendió la trampa.",
+    "release_date": "2026-11-26",
+    "runtime": 90,
+    "genres": [
+      "Suspense"
+    ],
+    "age_rating": "",
+    "match_status": "encontrada",
+    "magnet_id": "908613080",
+    "file_path": "Scorpion (2026) [Bluray 1080p][Esp]/Scorpion (2026) [Bluray 1080p][Esp].mkv",
+    "quality": "FHD",
+    "added_at": "2026-12-13T01:49:51+00:00",
+    "source_name": "Scorpion (2026) [Bluray 1080p][Esp]",
+    "logo_selection_version": 3
+  },
+  {
     "title": "Engendro",
     "tmdb_id": 964849,
     "poster": "https://image.tmdb.org/t/p/w780/iuWjbhgwjE4GIegCxWcu70d9FUl.jpg",
