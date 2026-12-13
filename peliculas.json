@@ -72,17 +72,19 @@
   },
   {
     "title": "Riff Raff!",
-    "tmdb_id": 1623004,
-    "poster": "https://image.tmdb.org/t/p/w780/yxWBErlkHaQEsfXoeGisMHZgLzR.jpg",
-    "backdrop": "",
-    "logo": "",
-    "overview": "",
+    "tmdb_id": 1127767,
+    "poster": "https://image.tmdb.org/t/p/w780/10shV0RjHGv7e21Yulwulvd0e3l.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/original/dAeubkAjzTCoP3VFFxu0Btm4mFp.jpg",
+    "logo": "https://image.tmdb.org/t/p/w780/sJg3IoCVQMa2eW4jQDLOeHsePsf.png",
+    "overview": "La tranquila vida de un excriminal se pone patas arriba cuando su antigua familia se presenta para una reunión largamente esperada.",
     "release_date": "2026-06-28",
-    "runtime": 13,
+    "runtime": 103 ,
     "genres": [
-      "Comedia"
+      "Comedia",
+      "Crimen",
+      "Drama"
     ],
-    "age_rating": "",
+    "age_rating": "16+",
     "match_status": "encontrada",
     "magnet_id": "908617931",
     "file_path": "Riff Raff (2026) [4k 2160p][Esp]/Riff Raff (2026) [4k 2160p][Esp].mkv",
@@ -97,14 +99,14 @@
     "tmdb_id": 1767284,
     "poster": "https://image.tmdb.org/t/p/w780/lf8LEQi8krRSBeKMIeN9JGzj4Xn.jpg",
     "backdrop": "https://image.tmdb.org/t/p/original/4HGguU2fNzhw3GRa1KQ6vGiHLWB.jpg",
-    "logo": "",
+    "logo": "https://image.tmdb.org/t/p/w780/w3LgIrGvvHujGTWzTSxWER9S8k4.png",
     "overview": "Un asesino de la CIA pasa a la clandestinidad tras cargar con la culpa de una misión fallida. Para proteger a su hija, debe acabar con el jefe de la agencia que le tendió la trampa.",
     "release_date": "2026-11-26",
     "runtime": 90,
     "genres": [
       "Suspense"
     ],
-    "age_rating": "",
+    "age_rating": "12+",
     "match_status": "encontrada",
     "magnet_id": "908613080",
     "file_path": "Scorpion (2026) [Bluray 1080p][Esp]/Scorpion (2026) [Bluray 1080p][Esp].mkv",
@@ -126,7 +128,7 @@
     "genres": [
       "Terror"
     ],
-    "age_rating": "",
+    "age_rating": "16+",
     "match_status": "encontrada",
     "magnet_id": "840445669",
     "file_path": "Nightborn (2026) [Bluray 1080p][Esp]/Nightborn (2026) [Bluray 1080p][Esp].mkv",
