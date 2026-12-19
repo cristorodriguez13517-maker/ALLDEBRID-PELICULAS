@@ -1,5 +1,26 @@
 [
   {
+    "title": "Un mal día",
+    "tmdb_id": 1515392,
+    "poster": "https://image.tmdb.org/t/p/w780/oOlxYEivMYwaTHVXF4hX1tkq3Vq.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/original/rjZyftXMGmrMMxvbULQpacqhkSi.jpg",
+    "logo": "https://image.tmdb.org/t/p/w780/sywwfvzUNcavsGyewi0vkbvLm8x.png",
+    "overview": "En esta comedia con Cameron Diaz, Joy, una madre soltera, lidia con uno de los peores y más locos días de su vida e intenta cumplir una pequeña promesa que le hizo a su hija.",
+    "release_date": "2026-12-11",
+    "runtime": 103,
+    "genres": [
+      "Comedia"
+    ],
+    "age_rating": "",
+    "match_status": "encontrada",
+    "magnet_id": "916762892",
+    "file_path": "Un mal día (2026) [x265 1080p][Esp]/Un mal día (2026) [x265 1080p][Esp].mkv",
+    "quality": "FHD",
+    "added_at": "2026-12-16T23:33:58+00:00",
+    "source_name": "Un mal día (2026) [x265 1080p][Esp]",
+    "logo_selection_version": 3
+  },
+  {
     "title": "Tres de más",
     "tmdb_id": 1498036,
     "poster": "https://image.tmdb.org/t/p/w780/bG87VicPzkGtlrl9v2oXS56oeIL.jpg",
